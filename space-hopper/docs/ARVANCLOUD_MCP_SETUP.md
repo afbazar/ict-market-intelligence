@@ -81,3 +81,58 @@ npx -y skills add https://git.arvancloud.ir/arvancloud/skills.git --skill '*' --
 ## محدودیت اجرایی این commit
 
 این سند و الگوی پیکربندی، MCP را فعال یا احراز هویت نمی‌کنند. برای اتصال واقعی باید کلاینت عامل روی یک محیط اجرایی موجود باشد و Machine User key به‌صورت امن در همان محیط تنظیم شود. هیچ کلیدی نباید در این مخزن قرار گیرد.
+
+
+## تکمیل بر اساس دستورالعمل رسمی Agent Setup (بازبینی 2026-12-03)
+
+دستورالعمل رسمی تصریح می‌کند که کلید Machine User باید در هر درخواست به شکل زیر ارسال شود:
+
+`Arvancloud-Api-Key: apikey <machine-user-uuid>`
+
+### نصب مهارت‌ها
+
+در محیطی که عامل هوش مصنوعی روی آن اجرا می‌شود:
+
+```bash
+npx -y skills add https://git.arvancloud.ir/arvancloud/skills.git --skill '*' --yes --global
+```
+
+برای نصب پروژه‌ای به‌جای سراسری، گزینه `--global` را حذف کنید.
+
+### ثبت MCP در Claude Code
+
+```bash
+claude mcp add arvancloud --transport http --url https://mcp.arvancloud.ir --header "Arvancloud-Api-Key=apikey ${ARVANCLOUD_API_KEY}"
+```
+
+### ثبت MCP در Codex
+
+```bash
+codex mcp add arvancloud --url https://mcp.arvancloud.ir --header "Arvancloud-Api-Key=apikey ${ARVANCLOUD_API_KEY}"
+```
+
+### Cursor
+
+در `.cursor/mcp.json`، زیر کلید `mcpServers` این ورودی را اضافه کنید و تنظیمات موجود را حفظ کنید:
+
+```json
+{
+  "mcpServers": {
+    "arvancloud": {
+      "url": "https://mcp.arvancloud.ir",
+      "headers": {
+        "Arvancloud-Api-Key": "apikey <MU-KEY>",
+        "X-Mcp-Toolsets": "logs"
+      }
+    }
+  }
+}
+```
+
+در Cursor از Settings → MCP اتصال را بررسی و Agent را reload کنید. برای فعال‌کردن ابزارهای بیشتر، نام toolsetها را از مستند MCP رسمی بررسی کنید.
+
+### AIaaS اختصاصی
+
+در صورت استفاده از AI Canvas یا Hola، این محصولات endpoint و token جداگانه دارند؛ کلید Machine User جایگزین این توکن‌ها نیست. از endpointهای اختصاصی فقط وقتی محصول مربوطه در پروژه استفاده می‌شود، استفاده کنید.
+
+منبع این تکمیل: https://docs.arvancloud.ir/agent-setup/prompt.md
