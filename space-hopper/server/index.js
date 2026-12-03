@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 const app=express(),port=process.env.PORT||3001,dir=path.dirname(fileURLToPath(import.meta.url)),dbFile=path.join(dir,"data.json"),sessions=new Map();
-app.use(cors({origin:process.env.CORS_ORIGIN||true}));app.use(express.json({limit:"20kb"}));
+app.use(cors({origin:process.env.CORS_ORIGIN || false}));app.use(express.json({limit:"20kb"}));
 async function read(){try{return JSON.parse(await fs.readFile(dbFile,"utf8"))}catch{return {scores:[]}}}
 async function write(d){await fs.writeFile(dbFile+".tmp",JSON.stringify(d));await fs.rename(dbFile+".tmp",dbFile)}
 app.get("/health",(q,s)=>s.json({ok:true,service:"space-hopper"}));
