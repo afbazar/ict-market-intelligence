@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d25"><title>خرگوش فضایی | Space Hopper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body><main id="app">
+<header><strong>🐰 خرگوش فضایی</strong><button id="scores">🏆 جدول رکوردها</button></header>
+<section class="shell"><div id="game"></div><div id="welcome" class="overlay"><article><div class="bunny">🐰</div><small>یک پرش تا خانه!</small><h1>ماجراجویی لونا</h1><p>کریستال‌ها را جمع کن، از موجودات فضایی بگذر و به پرچم برس.</p><button id="start">شروع بازی</button><p class="hint">حرکت: ← → یا A و D · پرش: Space (پرش دوبل)</p></article></div></section>
+<p class="hint">روی موبایل از دکمه‌های لمسی استفاده کن. هر مرحله سه جان داری.</p>
+</main>
+<nav id="touch"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="jump">پرش</button></nav>
+<dialog id="board"><button id="close">بستن ✕</button><h2>جدول رکوردها</h2><div id="board-list">در حال بارگذاری…</div></dialog>
+<script type="module" src="/src/main.js"></script></body></html>
